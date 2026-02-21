@@ -1,0 +1,24 @@
+[2026-02-18 16:27:37] EXE_DIR=C:\Users\pouth\OneDrive\Desktop\lasso\dist
+[2026-02-18 16:27:37] BASE_DIR=C:\Users\pouth\OneDrive\Desktop\lasso
+[2026-02-18 16:27:37] VENV_PYTHONW=C:\Users\pouth\OneDrive\Desktop\lasso\.venv\Scripts\pythonw.exe
+[2026-02-18 16:27:37] APP_PY=C:\Users\pouth\OneDrive\Desktop\lasso\lasso_app.py
+[2026-02-18 16:27:37] Launching app, stdout->C:\Users\pouth\OneDrive\Desktop\lasso\app_stdout.txt, stderr->C:\Users\pouth\OneDrive\Desktop\lasso\app_stderr.txt
+[2026-02-18 16:27:37] Launch command executed successfully.
+[2026-02-18 16:28:36] EXE_DIR=C:\Users\pouth\OneDrive\Desktop\lasso\dist
+[2026-02-18 16:28:36] BASE_DIR=C:\Users\pouth\OneDrive\Desktop\lasso
+[2026-02-18 16:28:36] VENV_PYTHONW=C:\Users\pouth\OneDrive\Desktop\lasso\.venv\Scripts\pythonw.exe
+[2026-02-18 16:28:36] APP_PY=C:\Users\pouth\OneDrive\Desktop\lasso\lasso_app.py
+[2026-02-18 16:28:36] Launching app, stdout->C:\Users\pouth\OneDrive\Desktop\lasso\app_stdout.txt, stderr->C:\Users\pouth\OneDrive\Desktop\lasso\app_stderr.txt
+[2026-02-18 16:28:36] Launch command executed successfully.
+[2026-02-18 16:31:58] EXE_DIR=C:\Users\pouth\OneDrive\Desktop\lasso\dist
+[2026-02-18 16:31:58] BASE_DIR=C:\Users\pouth\OneDrive\Desktop\lasso
+[2026-02-18 16:31:58] VENV_PYTHONW=C:\Users\pouth\OneDrive\Desktop\lasso\.venv\Scripts\pythonw.exe
+[2026-02-18 16:31:58] APP_PY=C:\Users\pouth\OneDrive\Desktop\lasso\lasso_app.py
+[2026-02-18 16:31:58] Launching app, stdout->C:\Users\pouth\OneDrive\Desktop\lasso\app_stdout.txt, stderr->C:\Users\pouth\OneDrive\Desktop\lasso\app_stderr.txt
+[2026-02-18 16:31:58] Launch command executed successfully.
+[2026-02-18 16:42:53] EXE_DIR=C:\Users\pouth\OneDrive\Desktop\lasso
+[2026-02-18 16:42:53] BASE_DIR=C:\Users\pouth\OneDrive\Desktop\lasso
+[2026-02-18 16:42:53] VENV_PYTHONW=C:\Users\pouth\OneDrive\Desktop\lasso\.venv\Scripts\pythonw.exe
+[2026-02-18 16:42:53] APP_PY=C:\Users\pouth\OneDrive\Desktop\lasso\lasso_app.py
+[2026-02-18 16:42:53] Launching app, stdout->C:\Users\pouth\OneDrive\Desktop\lasso\app_stdout.txt, stderr->C:\Users\pouth\OneDrive\Desktop\lasso\app_stderr.txt
+[2026-02-18 16:42:53] Launch command executed successfully.

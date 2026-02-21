@@ -1,0 +1,42 @@
+Traceback (most recent call last):
+  File "C:\Users\pouth\OneDrive\Desktop\lasso\lasso_app.py", line 252, in <module>
+    main()
+  File "C:\Users\pouth\OneDrive\Desktop\lasso\lasso_app.py", line 246, in main
+    root = tk.Tk()
+           ^^^^^^^
+  File "C:\Users\pouth\AppData\Local\Programs\Python\Python311\Lib\tkinter\__init__.py", line 2345, in __init__
+    self.tk = _tkinter.create(screenName, baseName, className, interactive, wantobjects, useTk, sync, use)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: Can't find a usable init.tcl in the following directories: 
+    {C:\Users\pouth\AppData\Local\Temp\_MEI326122\_tcl_data} C:/Users/pouth/AppData/Local/Programs/Python/Python311/lib/tcl8.6 C:/Users/pouth/AppData/Local/Programs/Python/lib/tcl8.6 C:/Users/pouth/AppData/Local/Programs/lib/tcl8.6 C:/Users/pouth/AppData/Local/Programs/Python/library C:/Users/pouth/AppData/Local/Programs/library C:/Users/pouth/AppData/Local/Programs/tcl8.6.12/library C:/Users/pouth/AppData/Local/tcl8.6.12/library
+
+
+
+This probably means that Tcl wasn't installed properly.
+
+Traceback (most recent call last):
+  File "C:\Users\pouth\OneDrive\Desktop\lasso\lasso_app.py", line 252, in <module>
+    main()
+  File "C:\Users\pouth\OneDrive\Desktop\lasso\lasso_app.py", line 246, in main
+    root = tk.Tk()
+           ^^^^^^^
+  File "C:\Users\pouth\AppData\Local\Programs\Python\Python311\Lib\tkinter\__init__.py", line 2345, in __init__
+    self.tk = _tkinter.create(screenName, baseName, className, interactive, wantobjects, useTk, sync, use)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: Can't find a usable init.tcl in the following directories: 
+    {C:\Users\pouth\AppData\Local\Temp\_MEI176122\_tcl_data} C:/Users/pouth/AppData/Local/Programs/Python/Python311/lib/tcl8.6 C:/Users/pouth/AppData/Local/Programs/Python/lib/tcl8.6 C:/Users/pouth/AppData/Local/Programs/lib/tcl8.6 C:/Users/pouth/AppData/Local/Programs/Python/library C:/Users/pouth/AppData/Local/Programs/library C:/Users/pouth/AppData/Local/Programs/tcl8.6.12/library C:/Users/pouth/AppData/Local/tcl8.6.12/library
+
+
+
+This probably means that Tcl wasn't installed properly.
+
+Traceback (most recent call last):
+  File "C:\Users\pouth\OneDrive\Desktop\lasso\lasso_app.py", line 252, in <module>
+    main()
+  File "C:\Users\pouth\OneDrive\Desktop\lasso\lasso_app.py", line 246, in main
+    root = tk.Tk()
+           ^^^^^^^
+  File "C:\Users\pouth\AppData\Local\Programs\Python\Python311\Lib\tkinter\__init__.py", line 2345, in __init__
+    self.tk = _tkinter.create(screenName, baseName, className, interactive, wantobjects, useTk, sync, use)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: couldn't read file "C:/Users/pouth/AppData/Local/Temp/_MEI48842/_tcl_data/auto.tcl": no such file or directory

@@ -1,0 +1,27 @@
+**Summary**
+
+A patient is present and being examined. The patient has abdominal pain, specifically in the lower abdomen (lipoo). The patient's age is 50 years old.
+
+**Key Points**
+
+* Patient presents with abdominal pain
+* Pain is located in the lower abdomen (lipoo)
+* Patient is 50 years old
+
+**Action Items**
+
+* Continue to assess and diagnose the patient's condition
+* Gather more information about the patient's symptoms and medical history
+
+**Open Questions**
+
+* What is the nature of the patient's abdominal pain?
+* Are there any other symptoms or concerns that have led to the patient seeking care?
+
+**Tone / Intent**
+
+Neutral, informative. The conversation appears to be a standard examination protocol.
+
+**Risks / Red Flags**
+
+None apparent in this transcript.
