@@ -251,3 +251,8 @@ model = WhisperModel(
 - Test models with better support for Thai and medical terms, and measure their accuracy
 - Identify the doctor and the patient as separate speakers
 - Add `requirements.txt` and `.gitignore`, and remove `.venv`, `build`, and log files from the repository
+
+## Authors
+
+- [xXxMrDEDOxXx](https://github.com/xXxMrDEDOxXx)
+- [puthding](https://github.com/puthding)
