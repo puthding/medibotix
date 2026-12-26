@@ -1,42 +1,40 @@
 # MediBotix – Lasso Local AI Voice System
 
-โปรแกรมเดสก์ท็อปบน Windows สำหรับบันทึกเสียงบทสนทนาระหว่างแพทย์กับผู้ป่วย ถอดเสียงเป็นข้อความ และสรุปเนื้อหาด้วย AI โดยประมวลผลทั้งหมดบนเครื่องของผู้ใช้ ไฟล์เสียงและข้อความจึงไม่ถูกส่งไปยังบริการคลาวด์ภายนอก
+A Windows desktop app that records a doctor–patient conversation, transcribes it, and summarizes it with AI. All processing runs on the user's own machine, so audio and text are not sent to an external cloud service.
 
-โปรเจกต์นี้เป็นต้นแบบ (prototype) ที่พัฒนาขึ้นเพื่อการแข่งขัน
-
-> **In short:** a Windows desktop prototype that records a doctor–patient conversation, transcribes it with faster-whisper, and summarizes it with Llama 3 through Ollama. All processing runs on the local machine.
+This project is a prototype built for a competition.
 
 > [!WARNING]
-> โปรแกรมนี้ไม่ใช่เครื่องมือแพทย์ และห้ามใช้ผลลัพธ์ในการวินิจฉัยหรือรักษาโดยไม่มีบุคลากรทางการแพทย์ตรวจสอบ ตัวอย่างในโปรเจกต์นี้เองก็มีจุดที่ AI สรุปตำแหน่งอาการปวดผิด ดูที่หัวข้อ [ตัวอย่างผลลัพธ์](#ตัวอย่างผลลัพธ์)
+> This is not a medical device. Do not use its output for diagnosis or treatment without review by a qualified medical professional. In this project's own sample, the AI reported the wrong location for the patient's pain. See [Sample output](#sample-output).
 
-## สารบัญ
+## Contents
 
-- [ความสามารถ](#ความสามารถ)
-- [ระบบทำงานอย่างไร](#ระบบทำงานอย่างไร)
-- [เทคโนโลยีที่ใช้](#เทคโนโลยีที่ใช้)
-- [สิ่งที่ต้องเตรียม](#สิ่งที่ต้องเตรียม)
-- [การติดตั้ง](#การติดตั้ง)
-- [วิธีใช้งาน](#วิธีใช้งาน)
-- [ตัวอย่างผลลัพธ์](#ตัวอย่างผลลัพธ์)
-- [โครงสร้างโปรเจกต์](#โครงสร้างโปรเจกต์)
-- [การปรับแต่ง](#การปรับแต่ง)
-- [การแก้ปัญหา](#การแก้ปัญหา)
-- [ข้อจำกัดที่ทราบแล้ว](#ข้อจำกัดที่ทราบแล้ว)
-- [แนวทางพัฒนาต่อ](#แนวทางพัฒนาต่อ)
+- [Features](#features)
+- [How it works](#how-it-works)
+- [Tech stack](#tech-stack)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Sample output](#sample-output)
+- [Project structure](#project-structure)
+- [Customization](#customization)
+- [Troubleshooting](#troubleshooting)
+- [Known limitations](#known-limitations)
+- [Future work](#future-work)
 
-## ความสามารถ
+## Features
 
-- **บันทึกเสียงในแอป** กดปุ่มหนึ่งครั้งเพื่อเริ่ม และกดอีกครั้งเพื่อหยุดและบันทึกไฟล์ พร้อมปรับระดับความดังของเสียงให้อัตโนมัติ
-- **ถอดเสียงเป็นข้อความ** ตรวจจับภาษาที่พูดให้อัตโนมัติ โดยตัวอย่างในโปรเจกต์เป็นภาษาไทย
-- **สรุปบทสนทนาเป็น 6 หัวข้อ** ได้แก่ สรุปภาพรวม ประเด็นสำคัญ สิ่งที่ต้องทำต่อ คำถามที่ยังไม่มีคำตอบ น้ำเสียงหรือเจตนา และความเสี่ยงหรือสัญญาณอันตราย
-- **ทำงานต่อเนื่องด้วยปุ่มเดียว** ปุ่ม Run All จะถอดเสียงและสรุปต่อกันทันที
-- **แสดงสถานะและบันทึกการทำงาน** มีไฟสถานะและช่องข้อความแสดงผลของแต่ละขั้นตอน
+- **In-app recording:** Press once to start, and press again to stop and save. The volume level is normalized automatically.
+- **Speech to text:** The spoken language is detected automatically. The sample in this repository is in Thai.
+- **Structured summary:** The summary has six sections: Summary, Key Points, Action Items, Open Questions, Tone / Intent, and Risks / Red Flags.
+- **One-click processing:** Run All transcribes and then summarizes.
+- **Status and log:** A status light and a log panel show the progress of each step.
 
-## ระบบทำงานอย่างไร
+## How it works
 
 ```mermaid
 flowchart LR
-    MIC[ไมโครโฟน] -->|sounddevice| APP[lasso_app.py]
+    MIC[Microphone] -->|sounddevice| APP[lasso_app.py]
     APP --> WAV[(recording.wav)]
     WAV --> T[transcribe_audio.py<br/>faster-whisper]
     T --> TXT[(transcript.txt)]
@@ -44,94 +42,94 @@ flowchart LR
     S --> SUM[(summary.txt)]
 ```
 
-1. **บันทึกเสียง** `lasso_app.py` รับเสียงจากไมโครโฟนแบบโมโนที่ 16,000 Hz ปรับระดับความดัง แล้วบันทึกเป็น `recording.wav` (PCM 16 บิต)
-2. **ถอดเสียง** `transcribe_audio.py` โหลดโมเดล Whisper ขนาด `small` บนการ์ดจอ NVIDIA แล้วบันทึกข้อความลง `transcript.txt`
-3. **สรุปผล** `summarize_transcript.py` ส่งข้อความพร้อมคำสั่งไปยังโมเดล `llama3` ผ่านคำสั่ง `ollama run` แล้วบันทึกผลลง `summary.txt` โดยคำสั่งกำหนดให้วิเคราะห์เฉพาะสิ่งที่มีในบทสนทนา และห้ามแต่งชื่อบุคคลขึ้นมาเอง
+1. **Record:** `lasso_app.py` captures mono audio from the microphone at 16,000 Hz, normalizes the volume, and saves it as `recording.wav` (16-bit PCM).
+2. **Transcribe:** `transcribe_audio.py` loads the Whisper `small` model on an NVIDIA GPU and saves the text to `transcript.txt`.
+3. **Summarize:** `summarize_transcript.py` sends the transcript and a prompt to the `llama3` model through `ollama run`, then saves the result to `summary.txt`. The prompt tells the model to analyze only what is in the transcript and not to invent names.
 
-หน้าจอโปรแกรมเรียกสคริปต์ถอดเสียงและสรุปเป็นโปรเซสแยก แต่ละขั้นตอนส่งต่อข้อมูลกันผ่านไฟล์ จึงรันหรือทดสอบแต่ละขั้นตอนแยกกันได้
+The app runs the transcription and summary scripts as separate processes. The steps pass data through files, so each one can be run or tested on its own.
 
-## เทคโนโลยีที่ใช้
+## Tech stack
 
-| ส่วนงาน | เทคโนโลยี | เวอร์ชันที่ใช้พัฒนา |
+| Purpose | Technology | Version used in development |
 | --- | --- | --- |
-| ภาษาโปรแกรม | Python | 3.11.9 |
-| หน้าจอโปรแกรม | Tkinter | มาพร้อม Python |
-| บันทึกเสียง | sounddevice, NumPy | 0.5.5, 2.4.2 |
-| ถอดเสียง | faster-whisper, CTranslate2 | 1.2.1, 4.7.1 |
-| สรุปข้อความ | Ollama กับโมเดล `llama3` | ไม่ได้บันทึกเวอร์ชันไว้ |
-| สร้างไฟล์ `.exe` | PyInstaller | 6.19.0 |
+| Language | Python | 3.11.9 |
+| User interface | Tkinter | Included with Python |
+| Audio recording | sounddevice, NumPy | 0.5.5, 2.4.2 |
+| Speech to text | faster-whisper, CTranslate2 | 1.2.1, 4.7.1 |
+| Summarization | Ollama with the `llama3` model | Not recorded |
+| `.exe` packaging | PyInstaller | 6.19.0 |
 
-SciPy 1.17.0 ใช้เฉพาะใน `record_audio.py` ซึ่งเป็นสคริปต์บันทึกเสียงแบบบรรทัดคำสั่ง
+SciPy 1.17.0 is used only by `record_audio.py`, the command-line recorder.
 
-## สิ่งที่ต้องเตรียม
+## Requirements
 
-- Windows 64 บิต และไมโครโฟน
+- 64-bit Windows and a microphone
 - [Python 3.11](https://www.python.org/downloads/)
 - [Ollama](https://ollama.com/download)
-- การ์ดจอ NVIDIA พร้อม CUDA 12 (cuBLAS) และ cuDNN 9 หากไม่มีการ์ดจอ NVIDIA สามารถ[เปลี่ยนไปใช้ CPU](#ใช้งานโดยไม่มีการ์ดจอ-nvidia) ได้
-- อินเทอร์เน็ตสำหรับติดตั้งและดาวน์โหลดโมเดลในครั้งแรก
+- An NVIDIA GPU with CUDA 12 (cuBLAS) and cuDNN 9, or [CPU mode](#running-without-an-nvidia-gpu) if you don't have one
+- An internet connection for installation and the first model download
 
-## การติดตั้ง
+## Installation
 
-ใช้คำสั่งต่อไปนี้ใน PowerShell
+Run these commands in PowerShell.
 
-**1. ดาวน์โหลดโปรเจกต์**
+**1. Clone the repository**
 
 ```powershell
 git clone --depth 1 https://github.com/puthding/medibotix.git
 cd medibotix
 ```
 
-**2. สร้าง virtual environment ใหม่**
+**2. Recreate the virtual environment**
 
-โฟลเดอร์ `.venv` ที่อยู่ใน repository ผูกกับตำแหน่ง Python ของเครื่องที่ใช้พัฒนา จึงใช้กับเครื่องอื่นไม่ได้ ต้องลบแล้วสร้างใหม่ และต้องใช้ชื่อ `.venv` เหมือนเดิม เพราะโปรแกรมค้นหา Python จากโฟลเดอร์นี้
+The `.venv` folder in this repository is tied to the Python location on the development machine, so it does not work on other computers. Delete it and create a new one. Keep the name `.venv`, because the app looks for Python in that folder.
 
 ```powershell
 Remove-Item -Recurse -Force .venv
 py -3.11 -m venv .venv
 ```
 
-**3. ติดตั้งไลบรารี**
+**3. Install the libraries**
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install faster-whisper==1.2.1 ctranslate2==4.7.1 sounddevice==0.5.5 numpy==2.4.2 scipy==1.17.0
 ```
 
-**4. ดาวน์โหลดโมเดลสำหรับสรุปข้อความ**
+**4. Download the summarization model**
 
 ```powershell
 ollama pull llama3
 ```
 
-ส่วนโมเดล Whisper จะดาวน์โหลดให้อัตโนมัติเมื่อถอดเสียงครั้งแรก
+The Whisper model downloads automatically the first time you transcribe.
 
-## วิธีใช้งาน
+## Usage
 
-### เปิดโปรแกรม
+### Start the app
 
-ดับเบิลคลิก `LassoLauncher.vbs` เพื่อเปิดโปรแกรมโดยไม่มีหน้าต่างคำสั่ง หรือรันคำสั่งนี้หากต้องการเห็นข้อผิดพลาด
+Double-click `LassoLauncher.vbs` to open the app without a console window. To see error messages, run it from PowerShell instead:
 
 ```powershell
 .\.venv\Scripts\python.exe lasso_app.py
 ```
 
-### ใช้งานในโปรแกรม
+### Use the app
 
-1. ตรวจสอบว่า Ollama เปิดอยู่
-2. กด **🎙 Record** เพื่อเริ่มบันทึก ไฟสถานะจะเปลี่ยนเป็นสีแดง
-3. กด **⏹ Stop** เพื่อหยุดและบันทึกไฟล์
-4. กด **⚡ Run All (T→S)** เพื่อถอดเสียงและสรุปต่อเนื่องกัน หรือกด **📝 Transcribe** และ **🧠 Summarize** ทีละขั้นตอน
-5. อ่านผลในช่องข้อความ หรือเปิดไฟล์ `transcript.txt` และ `summary.txt`
+1. Make sure Ollama is running.
+2. Click **🎙 Record** to start recording. The status light turns red.
+3. Click **⏹ Stop** to stop and save the file.
+4. Click **⚡ Run All (T→S)** to transcribe and summarize, or click **📝 Transcribe** and **🧠 Summarize** separately.
+5. Read the result in the log panel, or open `transcript.txt` and `summary.txt`.
 
-| สีไฟสถานะ | ความหมาย |
+| Status light | Meaning |
 | --- | --- |
-| เขียว | ว่าง พร้อมใช้งาน |
-| แดง | กำลังบันทึกเสียง |
-| ส้ม | กำลังถอดเสียงหรือสรุป |
+| Green | Idle and ready |
+| Red | Recording |
+| Orange | Transcribing or summarizing |
 
-การบันทึก ถอดเสียง และสรุปครั้งใหม่จะเขียนทับไฟล์เดิม หากต้องการเก็บผลไว้ให้คัดลอกไฟล์ออกไปก่อน
+Each new recording, transcript, and summary overwrites the previous file. Copy any results you want to keep.
 
-### ใช้งานผ่านบรรทัดคำสั่ง
+### Use the command line
 
 ```powershell
 .\.venv\Scripts\python.exe record_audio.py
@@ -139,26 +137,26 @@ ollama pull llama3
 .\.venv\Scripts\python.exe summarize_transcript.py
 ```
 
-`record_audio.py` ใช้ปุ่ม Enter เพื่อเริ่มและหยุด หากต้องการบันทึกตามเวลาที่กำหนด ให้ใช้ `record_audio.py --gui --seconds 10`
+`record_audio.py` starts and stops when you press Enter. To record for a fixed time, use `record_audio.py --gui --seconds 10`.
 
-## ตัวอย่างผลลัพธ์
+## Sample output
 
-ไฟล์ตัวอย่างใน repository มาจากเสียงภาษาไทยความยาวประมาณ 17 วินาที
+The sample files in this repository come from a Thai recording about 17 seconds long.
 
-**ข้อความจากการถอดเสียง (`transcript.txt`)**
+**Transcript, translated into English (the original Thai is in `transcript.txt`)**
 
 ```text
-โอเค วันนี้คนไข่เป็นอะไรมาครับ
-คนไข่มีการปวดท้องใช่ไหม
-ปวดตรงไหน
-ปวดตรงลิ้นปี
-โอเค
-คนไข่อายุเท่าไหลครับ
-คนไข่อายุ 50ปี
-โอเค
+Okay, what brings you in today?
+You have abdominal pain, right?
+Where does it hurt?
+It hurts in the epigastric area.
+Okay.
+How old are you?
+I am 50 years old.
+Okay.
 ```
 
-**บางส่วนของผลสรุป (`summary.txt`)**
+**Excerpt from the summary (`summary.txt`)**
 
 ```text
 Key Points
@@ -167,48 +165,48 @@ Key Points
 * Patient is 50 years old
 ```
 
-**สิ่งที่เห็นจากตัวอย่างนี้**
+**What this sample shows**
 
-- ระบบจับใจความหลักได้ถูกต้องว่าผู้ป่วยปวดท้องและอายุ 50 ปี
-- การถอดเสียงยังสะกดผิดบางคำ เช่น "คนไข่" แทน "คนไข้" และ "ลิ้นปี" แทน "ลิ้นปี่"
-- **ผลสรุประบุตำแหน่งอาการปวดผิด** ลิ้นปี่อยู่บริเวณท้องส่วนบน (epigastrium) แต่ AI สรุปว่าเป็นท้องส่วนล่าง (lower abdomen) ความผิดพลาดลักษณะนี้มีผลต่อการประเมินอาการ จึงต้องเทียบผลสรุปกับเสียงหรือบทสนทนาต้นฉบับทุกครั้ง
+- The system captured the main facts: the patient has abdominal pain and is 50 years old.
+- The Thai transcript contains spelling errors, including in the words for "patient" and "epigastric area".
+- **The summary gives the wrong pain location.** The epigastric area is in the upper abdomen, but the AI reported the lower abdomen. An error like this affects clinical assessment, so always check the summary against the original audio or conversation.
 
-## โครงสร้างโปรเจกต์
+## Project structure
 
 ```text
 medibotix/
-├── lasso_app.py               # โปรแกรมหลัก: หน้าจอ บันทึกเสียง และเรียกสคริปต์อื่น
-├── transcribe_audio.py        # ถอดเสียง: recording.wav → transcript.txt
-├── summarize_transcript.py    # สรุปผล: transcript.txt → summary.txt
-├── record_audio.py            # บันทึกเสียงผ่านบรรทัดคำสั่ง (โปรแกรมหลักไม่ได้เรียกใช้)
-├── LassoLauncher.vbs          # ตัวเปิดโปรแกรมแบบไม่มีหน้าต่างคำสั่ง (แนะนำ)
-├── launcher.py                # ซอร์สโค้ดของตัวเปิดโปรแกรมแบบ .exe
-├── LassoLauncher.spec         # การตั้งค่า PyInstaller สำหรับสร้าง .exe
-├── dist/LassoLauncher.exe     # ตัวเปิดโปรแกรมที่สร้างแล้ว
-├── build/                     # ไฟล์ชั่วคราวจาก PyInstaller
-├── recording.wav              # ตัวอย่างเสียง
-├── transcript.txt             # ตัวอย่างข้อความที่ถอดได้
-├── summary.txt                # ตัวอย่างผลสรุป
-├── launcher_log.txt           # บันทึกการทำงานของ launcher
-├── app_stdout.txt             # ข้อความจากโปรแกรมเมื่อเปิดผ่าน launcher
-├── app_stderr.txt             # ข้อผิดพลาดจากโปรแกรมเมื่อเปิดผ่าน launcher
-└── .venv/                     # virtual environment ของเครื่องที่ใช้พัฒนา
+├── lasso_app.py               # Main app: UI, recording, and running the other scripts
+├── transcribe_audio.py        # Speech to text: recording.wav → transcript.txt
+├── summarize_transcript.py    # Summary: transcript.txt → summary.txt
+├── record_audio.py            # Command-line recorder (not used by the main app)
+├── LassoLauncher.vbs          # Opens the app without a console window (recommended)
+├── launcher.py                # Source code of the .exe launcher
+├── LassoLauncher.spec         # PyInstaller configuration for the .exe
+├── dist/LassoLauncher.exe     # Prebuilt launcher
+├── build/                     # PyInstaller build files
+├── recording.wav              # Sample recording
+├── transcript.txt             # Sample transcript
+├── summary.txt                # Sample summary
+├── launcher_log.txt           # Launcher log
+├── app_stdout.txt             # App output when started from the .exe launcher
+├── app_stderr.txt             # App errors when started from the .exe launcher
+└── .venv/                     # Virtual environment from the development machine
 ```
 
-`LassoLauncher.exe` เป็นเพียงตัวเปิดโปรแกรม ไม่ได้รวมไลบรารีหรือโมเดลไว้ภายใน จึงต้องอยู่คู่กับ `lasso_app.py` และ `.venv` เสมอ
+`LassoLauncher.exe` only opens the app. It does not contain the libraries or models, so it needs `lasso_app.py` and `.venv` in the project folder.
 
-หากต้องการสร้างไฟล์ `.exe` ใหม่
+To rebuild the `.exe`:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install pyinstaller==6.19.0
 .\.venv\Scripts\python.exe -m PyInstaller LassoLauncher.spec
 ```
 
-## การปรับแต่ง
+## Customization
 
-### ใช้งานโดยไม่มีการ์ดจอ NVIDIA
+### Running without an NVIDIA GPU
 
-แก้ส่วนโหลดโมเดลใน `transcribe_audio.py` ดังนี้ การถอดเสียงจะช้ากว่าการใช้การ์ดจอ
+Change the model settings in `transcribe_audio.py` as shown below. Transcription is slower than on a GPU.
 
 ```python
 model = WhisperModel(
@@ -218,38 +216,38 @@ model = WhisperModel(
 )
 ```
 
-### ค่าอื่นที่ปรับได้
+### Other settings
 
-| สิ่งที่ต้องการปรับ | ไฟล์ | ตำแหน่งที่แก้ |
+| Setting | File | What to change |
 | --- | --- | --- |
-| ขนาดโมเดลถอดเสียง | `transcribe_audio.py` | เปลี่ยน `"small"` เป็นขนาดอื่น เช่น `"medium"` หรือ `"large-v3"` |
-| กำหนดให้ถอดเป็นภาษาไทยเสมอ | `transcribe_audio.py` | เพิ่ม `language="th"` ใน `model.transcribe(...)` |
-| โมเดลสรุปข้อความ | `summarize_transcript.py` | ตัวแปร `MODEL` |
-| รูปแบบหรือภาษาของผลสรุป | `summarize_transcript.py` | ตัวแปร `prompt` |
+| Speech-to-text model size | `transcribe_audio.py` | Replace `"small"` with another size, such as `"medium"` or `"large-v3"` |
+| Always transcribe as Thai | `transcribe_audio.py` | Add `language="th"` to `model.transcribe(...)` |
+| Summarization model | `summarize_transcript.py` | The `MODEL` variable |
+| Summary format or language | `summarize_transcript.py` | The `prompt` variable |
 
-## การแก้ปัญหา
+## Troubleshooting
 
-| อาการ | สาเหตุและวิธีแก้ |
+| Problem | Cause and solution |
 | --- | --- |
-| แจ้งว่า `venv missing` หรือ `Missing venv` | ไม่พบ `.venv` ในโฟลเดอร์โปรเจกต์ ให้ทำตามขั้นตอนที่ 2 และ 3 ของการติดตั้ง |
-| เปิด `LassoLauncher.exe` แล้วไม่มีหน้าต่างขึ้น | ดูข้อผิดพลาดใน `app_stderr.txt` หากพบ `Can't find a usable init.tcl` แสดงว่ายังใช้ `lasso_app.py` เวอร์ชันเก่า ให้อัปเดตไฟล์นี้ หรือเปิดด้วย `LassoLauncher.vbs` แทน |
-| ถอดเสียงแล้วมีข้อผิดพลาดเกี่ยวกับ CUDA, cuBLAS หรือ cuDNN | ตรวจสอบการติดตั้ง CUDA 12 และ cuDNN 9 หรือเปลี่ยนไปใช้ CPU |
-| สรุปแล้วแจ้งว่าไม่พบไฟล์ หรือ `[WinError 2]` | ยังไม่ได้ติดตั้ง Ollama หรือ Windows หาคำสั่ง `ollama` ไม่พบ ให้ติดตั้งแล้วเปิดโปรแกรมใหม่ |
-| แสดง `OLLAMA ERROR` | ตรวจสอบว่า Ollama เปิดอยู่ และดาวน์โหลดโมเดลด้วย `ollama pull llama3` แล้ว |
+| `venv missing` or `Missing venv` appears | The project folder has no `.venv`. Follow installation steps 2 and 3. |
+| `LassoLauncher.exe` runs but no window opens | Check `app_stderr.txt`. If it contains `Can't find a usable init.tcl`, you have an older `lasso_app.py`. Update that file, or use `LassoLauncher.vbs`. |
+| Transcription fails with a CUDA, cuBLAS, or cuDNN error | Check that CUDA 12 and cuDNN 9 are installed, or switch to CPU mode. |
+| Summarization reports a missing file or `[WinError 2]` | Ollama is not installed, or Windows cannot find the `ollama` command. Install Ollama and restart the app. |
+| `OLLAMA ERROR` appears | Make sure Ollama is running and that you have run `ollama pull llama3`. |
 
-## ข้อจำกัดที่ทราบแล้ว
+## Known limitations
 
-- **ปุ่ม Summarize ใช้ข้อความล่าสุดที่มีอยู่** หากบันทึกเสียงใหม่แล้วกด Summarize โดยยังไม่ได้ถอดเสียง โปรแกรมจะสรุปจาก `transcript.txt` เดิม ซึ่งอาจเป็นข้อมูลของผู้ป่วยคนก่อน จึงควรใช้ Run All ซึ่งจะหยุดทันทีหากถอดเสียงไม่สำเร็จ
-- **ปุ่มไม่ถูกล็อกระหว่างประมวลผล** การกดซ้ำอาจทำให้หลายงานเขียนไฟล์เดียวกันพร้อมกัน
-- **ปุ่มถอดเสียงและสรุปอาจค้าง** หากเปิดไมโครโฟนไม่สำเร็จ ปุ่มจะยังถูกปิดใช้งานจนกว่าจะบันทึกเสียงสำเร็จหรือเปิดโปรแกรมใหม่
-- **ไม่แยกผู้พูด** ข้อความที่ถอดได้ไม่ระบุว่าประโยคใดเป็นของแพทย์หรือผู้ป่วย
-- **ยังไม่มีการวัดความแม่นยำ** ยังไม่มีชุดทดสอบสำหรับการถอดเสียงภาษาไทยหรือการสรุปข้อมูลทางการแพทย์
-- **ข้อมูลไม่ได้เข้ารหัส** ไฟล์เสียงและข้อความเก็บเป็นไฟล์ปกติในโฟลเดอร์โปรเจกต์ ไม่ควรใช้กับข้อมูลผู้ป่วยจริง และไม่ควร commit ไฟล์เหล่านี้ขึ้น repository
+- **Summarize uses the latest existing transcript.** If you make a new recording and click Summarize without transcribing it first, the app summarizes the old `transcript.txt`, which may belong to a previous patient. Use Run All instead. It stops if transcription fails.
+- **Buttons are not locked during processing.** Clicking again may cause several jobs to write to the same files at once.
+- **The Transcribe, Summarize, and Run All buttons can stay disabled.** If the microphone fails to open, they remain disabled until a recording succeeds or the app is restarted.
+- **Speakers are not identified.** The transcript does not show whether the doctor or the patient is speaking.
+- **Accuracy has not been measured.** There is no test set for Thai transcription or medical summarization.
+- **Data is not encrypted.** Audio and text are stored as ordinary files in the project folder. Do not use real patient data, and do not commit these files to a repository.
 
-## แนวทางพัฒนาต่อ
+## Future work
 
-- ล็อกปุ่มระหว่างประมวลผล และป้องกันการสรุปจากข้อความเก่าหลังบันทึกเสียงใหม่
-- เก็บผลแยกตามครั้งที่บันทึก แทนการเขียนทับไฟล์เดิม
-- ทดลองโมเดลที่รองรับภาษาไทยและคำศัพท์ทางการแพทย์ได้ดีขึ้น พร้อมวัดผลด้วยชุดทดสอบ
-- แยกเสียงผู้พูดระหว่างแพทย์และผู้ป่วย
-- เพิ่ม `requirements.txt` และ `.gitignore` แล้วนำ `.venv`, `build` และไฟล์บันทึกการทำงานออกจาก repository
+- Lock the buttons during processing, and prevent an old transcript from being summarized after a new recording
+- Save each session's results separately instead of overwriting them
+- Test models with better support for Thai and medical terms, and measure their accuracy
+- Identify the doctor and the patient as separate speakers
+- Add `requirements.txt` and `.gitignore`, and remove `.venv`, `build`, and log files from the repository
