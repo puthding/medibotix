@@ -1,6 +1,13 @@
 import os
+import sys
 import subprocess
 from pathlib import Path
+
+# Force UTF-8 output so Thai text doesn't crash on Windows code pages
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
 
 # Cosmetic: silence HF symlink warning on Windows (doesn't affect function)
 os.environ["HF_HUB_DISABLE_SYMLINKS_WARNING"] = "1"
@@ -50,9 +57,11 @@ if result.returncode != 0:
 
 output = (result.stdout or "").strip()
 
+# Save first, so a display problem can never lose the summary
+OUT_PATH.write_text(output, encoding="utf-8", errors="replace")
+
 print("\n--- SUMMARY ---\n")
 print(output)
 print("\n--- END ---\n")
 
-OUT_PATH.write_text(output, encoding="utf-8", errors="replace")
 print(f"Saved {OUT_PATH.name}")

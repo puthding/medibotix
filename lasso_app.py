@@ -1,6 +1,14 @@
 import os
 import threading
 import subprocess
+
+# LassoLauncher.exe (PyInstaller) leaks these variables to this process. They point
+# at its temp folder (_MEIxxxx), which is deleted once the launcher exits, so Tk
+# can't start. Must run before tkinter is imported.
+for _var in ("TCL_LIBRARY", "TK_LIBRARY"):
+    if "_MEI" in os.environ.get(_var, ""):
+        del os.environ[_var]
+
 import tkinter as tk
 from tkinter import scrolledtext, messagebox
 
@@ -198,6 +206,9 @@ class LassoApp:
         for line in p.stdout:
             self.log_write(line)
         code = p.wait()
+        if code != 0:
+            # Raise so Run All stops here instead of summarizing an old transcript
+            raise RuntimeError(f"{script_name} failed (exit={code})")
         self.log_write(f"\n✅ Finished {script_name} (exit={code})\n")
 
     def run_transcribe(self):
